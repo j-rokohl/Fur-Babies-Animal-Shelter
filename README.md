@@ -55,7 +55,7 @@ There is also some sample data (sample_data.json) to enter if you would like to 
 ## Deployed Frontend & API Links
 
 The Frontend website is here:
-https://fur-babies-animal-shelter-1.onrender.com/pets
+https://fur-babies-animal-shelter-1.onrender.com/
 
 The API access point is here:
 https://fur-babies-animal-shelter.onrender.com/
