@@ -51,9 +51,9 @@
             </button>
         </section>
         } @else if (pets.length === 0) {
-        <section>
-            <h2>No pets Yet</h2>
-            <p>The API Responded Successfully but its pets collection is empty.</p>
+        <section class="box notification is-danger is-light mt-4" role="alert">
+            <h2 class="title is-5 mb-2">No pets Yet</h2>
+            <p class="mb-2">The API Responded Successfully but its pets collection is empty.</p>
         </section>
         } @else {
         <section aria-labelledby="pets-heading">
