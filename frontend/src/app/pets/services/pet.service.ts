@@ -4,7 +4,9 @@ import { map, Observable } from 'rxjs';
 import { Pet, PetsApiResponse, PetInput, PetApiResponse } from '../models/pets';
 import { AuthService } from '../../auth/services/auth.service';
 
-const PETS_API_URL = 'http://localhost:3000/api/pets/';
+// IMPORTANT: Change this string to run locally:
+const PETS_API_URL = 'https://fur-babies-animal-shelter.onrender.com/api/pets/';
+// const PETS_API_URL = 'http://localhost:3000/api/pets/';
 
 @Injectable({ providedIn: 'root' })
 export class PetService {

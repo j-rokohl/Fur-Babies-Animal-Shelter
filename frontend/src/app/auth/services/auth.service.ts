@@ -25,7 +25,9 @@ export class AuthService {
   private http = inject(HttpClient);
   private router = inject(Router);
 
-  private authApiUrl = 'http://localhost:3000/api/auth';
+  // IMPORTANT: Change this string to run locally:
+  private authApiUrl  = 'https://fur-babies-animal-shelter.onrender.com/api/auth';
+  // private authApiUrl = 'http://localhost:3000/api/auth';
 
   private tokenSignal = signal<string | null>(localStorage.getItem(TOKEN_KEY));
   private userSignal = signal<AuthUser | null>(this.readStoredUser());

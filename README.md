@@ -25,6 +25,9 @@ When an admin logs in, additional buttons appear allowing for crud operations fr
 
 - Ensure that NodeJS and Node Package Manager are installed on your device. 
 - Download the zip file here on Github.
+- Create a MongoDG Database named pet_shelter.
+- Go to the file under \frontend\src\app\pets\services\pet.service.ts and uncomment the local host address. Also, comment-out the render address.
+- Go to the file under \frontend\src\app\auth\services\auth.service.ts and uncomment the local host address. Also, comment-out the render address.
 
 ### 2. Run the Backend Server
 
@@ -55,7 +58,7 @@ The Frontend website is here:
 []
 
 The API access point is here:
-[]
+https://fur-babies-animal-shelter.onrender.com/
 
 ## Endpoint List
 
