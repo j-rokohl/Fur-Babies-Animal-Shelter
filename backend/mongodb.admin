@@ -1,0 +1,6 @@
+{
+name: "your_name"
+email: "your_email@example.com"
+passwordHash: "your_password_run_through_https://bcrypt-generator.com/"
+role: "admin"
+}

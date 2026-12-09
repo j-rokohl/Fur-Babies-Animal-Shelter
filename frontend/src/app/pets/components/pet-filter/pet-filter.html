@@ -1,0 +1,45 @@
+<form class="pet-filter-box p-4 mb-5" (submit)="onSubmit($event)">
+  <div class="field is-grouped is-grouped-multiline is-align-items-flex-end mb-0">
+    <div class="control">
+      <label class="label has-text-white" for="pet-filter-field">Search Field</label>
+      <div class="select">
+        <select
+          id="pet-filter-field"
+          [value]="selectedField()"
+          (change)="onFieldChange($event)"
+        >
+          <option value="all">All</option>
+          <option value="name">Name</option>
+          <option value="species">Species</option>
+          <option value="breed">Breed</option>
+          <option value="color">Color</option>
+          <option value="status">Status</option>
+          <option value="location">Location</option>
+          <option value="animalId">Animal ID</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="control is-expanded">
+      <label class="label has-text-white" for="pet-filter-query">Search</label>
+      <input
+        id="pet-filter-query"
+        class="input"
+        type="search"
+        placeholder="Type to search"
+        [value]="searchText()"
+        (input)="onSearchInput($event)"
+      />
+    </div>
+
+    <div class="control">
+      <button
+        class="button is-white"
+        type="button"
+        (click)="clearFilters()"
+      >
+        <i class="fa-solid fa-eraser"></i>&nbsp;Clear
+      </button>
+    </div>
+  </div>
+</form>

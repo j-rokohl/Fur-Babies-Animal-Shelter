@@ -1,0 +1,16 @@
+<section class="page-heading"></section>
+
+@if (successMessage()) {
+    <p class="notice success-notice" role="status">{{ successMessage() }}</p>
+}
+@if (deleteErrorMessage()) {
+    <p class="notice error-notice" role="alert">{{ deleteErrorMessage() }}</p>
+}
+
+<app-pet-list
+  [pets]="pets()"
+  [isLoading]="isLoading()"
+  [errorMessage]="errorMessage()"
+  (refreshRequested)="loadPets()"
+  (filterChanged)="loadPets($event)"
+/>

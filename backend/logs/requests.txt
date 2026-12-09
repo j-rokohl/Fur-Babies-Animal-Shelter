@@ -1,0 +1,6 @@
+Method: GET 	 URL: /api/pets/ 	 Time: [2026-12-09T00:13:14.261Z]
+Method: GET 	 URL: /api/pets/ 	 Time: [2026-12-09T00:17:35.190Z]
+Method: GET 	 URL: /api/pets/ 	 Time: [2026-12-09T00:17:47.094Z]
+Method: GET 	 URL: /api/pets/ 	 Time: [2026-12-09T00:29:00.366Z]
+Method: GET 	 URL: /api/pets/ 	 Time: [2026-12-09T00:38:49.373Z]
+Method: GET 	 URL: /api/pets/ 	 Time: [2026-12-09T00:39:36.112Z]

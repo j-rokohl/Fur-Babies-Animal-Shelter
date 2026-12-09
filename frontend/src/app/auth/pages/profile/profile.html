@@ -1,0 +1,30 @@
+<section class="section">
+  <div class="container" style="max-width: 520px;">
+    @if (authService.currentUser(); as user) {
+      <div class="box">
+        <p class="heading has-text-danger has-text-weight-bold mb-1">My Profile</p>
+        <h1 class="title is-3 mb-4">Welcome, {{ user.name || 'Admin' }}!</h1>
+
+        <div class="content">
+          @if (user.email) {
+            <p><strong>Email:</strong> {{ user.email }}</p>
+          }
+          <p><strong>Role:</strong> {{ user.role }}</p>
+        </div>
+
+        <div class="buttons mt-5">
+          <a class="button is-danger is-lifting arrow" routerLink="/pets">View Pets</a>
+          <a class="button is-light is-lifting arrow" routerLink="/pets/new">Add New Pet</a>
+          <button class="button is-dark is-lifting arrow" type="button" (click)="onLogout()">
+            Log Out
+          </button>
+        </div>
+      </div>
+    } @else {
+      <div class="box has-text-centered">
+        <p class="mb-4">You are not logged in.</p>
+        <a class="button is-primary" routerLink="/login">Go to Login</a>
+      </div>
+    }
+  </div>
+</section>

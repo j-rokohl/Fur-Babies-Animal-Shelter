@@ -1,0 +1,45 @@
+<section class="section">
+    <div class="container" style="max-width: 420px;">
+        <div class="box">
+
+            <h1 class="title is-3 has-text-centered mb-5">Staff Login</h1>
+
+            @if (errorMessage()) {
+            <div class="notification is-danger is-light" role="alert">
+                {{ errorMessage() }}
+            </div>
+            }
+            <form (ngSubmit)="onSubmit()">
+                <div class="field">
+                    <label class="label" for="login-email">Email
+                        <span class="tag is-danger is-light is-small ml-1">Required</span>
+                    </label>
+                    <div class="control">
+                        <input id="login-email" name="email" type="email" class="input" [(ngModel)]="email" required />
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="label" for="login-password">Password
+                        <span class="tag is-danger is-light is-small ml-1">Required</span>
+                    </label>
+                    <div class="control">
+                        <input id="login-password" name="password" type="password" class="input" [(ngModel)]="password"
+                            required />
+                    </div>
+                </div>
+                <div class="field mt-5">
+                    <button type="submit" class="button is-danger is-fullwidth" [disabled]="isLoading()">
+                        {{ isLoading() ? 'Logging in...' : 'Log In' }}
+                    </button>
+                </div>
+            </form>
+            <div class="has-text-centered mt-4">
+                <a class="button is-light" routerLink="/pets">
+                    <i class="fas fa-arrow-left"></i>
+                    &nbsp;Back to Pets
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

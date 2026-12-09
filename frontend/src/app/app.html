@@ -1,0 +1,139 @@
+<div class="app-frame">
+  <nav class="navbar is-black is-tall" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+      <a class="navbar-item has-text-weight-bold" href="/">
+        <span class="icon ml-3">
+          <img src="./fur-babies-cat.svg">
+        </span>
+        <span class="brand-text has-text-weight-extrabold">Fur-Babies Animal Shelter</span>
+      </a>
+
+      <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="mainNavbar">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </a>
+    </div>
+
+    <!-- Collapsible Menu -->
+    <div id="mainNavbar" class="navbar-menu">
+      <!-- Left Links -->
+      <div class="navbar-start">
+        <a class="navbar-item" routerLink="/pets">Home</a>
+        <a class="navbar-item" href="#">About Us</a>
+        <a class="navbar-item" href="#">Microchips</a>
+      </div>
+
+      <!-- Auth -->
+      <div class="navbar-end">
+
+        @if (!authService.isAdmin()){
+        <!-- Logged Out-->
+        <div class="navbar-item" id="authLoggedOut">
+          <div class="buttons">
+            <a class="button is-danger has-text-weight-semibold is-rounded mr-3" routerLink="/login">
+              <i class="fa fa-sign-in"></i>
+              &nbsp;Staff Login
+            </a>
+          </div>
+        </div>
+        }
+
+        @if (authService.isAdmin()){
+        <!-- Logged In-->
+        <div class="navbar-item mr-2" id="authLoggedIn">
+          <div class="is-flex is-align-items-center" style="gap: 0.75rem;">
+
+            <!-- Username -->
+            <a routerLink="/profile" style="color: #ffffff !important;">
+              <div class="is-flex is-align-items-center" style="gap: 0.5rem;">
+                <i class="fa-solid fa-circle-user fa-2x is-white"></i>
+                @if (authService.currentUser(); as user) {
+                <span class="has-text-white has-text-weight-medium mr-4">{{ user.name || 'Admin' }}</span>
+                }
+              </div>
+            </a>
+
+            <button class="button is-danger is-rounded" type="button" (click)="logout()">
+              <i class="fa fa-sign-out"></i>&nbsp;Log Out
+            </button>
+          </div>
+        </div>
+        }
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="page-shell m-4">
+    <router-outlet />
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer has-background-black has-text-light pb-5 mt-6">
+    <div class="container">
+      <div class="columns is-variable is-6">
+
+        <div class="column is-5">
+          <div class="is-flex is-align-items-center mb-3">
+            <span class="icon has-text-danger is-medium mr-2">
+              <img src="./fur-babies-cat.svg">
+            </span>
+            <h3 class="title is-4 has-text-white mb-0">Fur-Babies Animal Shelter</h3>
+          </div>
+          <p class="has-text-grey-light is-size-6">
+            Dedicated to rescuing, rehabilitating, and rehoming cats and dogs in need. Every paw deserves a safe, loving
+            forever home.
+          </p>
+        </div>
+
+        <div class="column is-4">
+          <h4 class="title is-5 has-text-danger mb-3">Follow Our Rescue</h4>
+          <p class="has-text-grey-light is-size-7 mb-3">
+            See adoptable pets, happy tails, and upcoming adoption events.
+          </p>
+          <div class="buttons">
+            <a class="button is-dark is-danger-hover" href="#" aria-label="Facebook">
+              <span class="icon has-text-danger">
+                <i class="fab fa-facebook-f"></i>
+              </span>
+            </a>
+            <a class="button is-dark is-danger-hover" href="#" aria-label="Instagram">
+              <span class="icon has-text-danger">
+                <i class="fab fa-instagram"></i>
+              </span>
+            </a>
+            <a class="button is-dark is-danger-hover" href="#" aria-label="TikTok">
+              <span class="icon has-text-danger">
+                <i class="fab fa-tiktok"></i>
+              </span>
+            </a>
+            <a class="button is-dark is-danger-hover" href="#" aria-label="YouTube">
+              <span class="icon has-text-danger">
+                <i class="fab fa-youtube"></i>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="column is-3">
+          <h4 class="title is-5 has-text-danger mb-3">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a class="arrow" href="#">Adopt a Pet</a></li>
+            <li><a class="arrow" href="#">Foster Program</a></li>
+            <li><a class="arrow" href="#">Volunteer</a></li>
+            <li><a class="arrow" href="#">Donate Supplies</a></li>
+            <li><a class="arrow" href="#">Contact Us</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="has-text-centered has-text-grey is-size-7">
+        <p>© 2026 <span class="has-text-danger has-text-weight-semibold">Fur-Babies Animal Shelter</span>. All rights
+          reserved.</p>
+      </div>
+    </div>
+  </footer>
+</div>
